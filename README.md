@@ -43,7 +43,7 @@ ORDER BY created_at DESC;
 | --- | --- |
 | `build.mjs` | ホーム、ブログ、記事、申込フォーム、共通ナビゲーション |
 | `articles.mjs` | 各記事の本文・見出し・分類・画面例 |
-| `assets/` | CSS、ブラウザー用JavaScript、文化祭のイラスト、練習用データでの画面例 |
+| `assets/` | CSS、ブラウザー用JavaScript、練習用データを表示した実アプリのスクリーンショット（WebP） |
 | `functions/api/apply.js`, `schema.sql` | 申込入力の検証とD1保存 |
 | `scripts/preview.mjs`, `test/` | ローカルプレビューと申込処理のテスト |
 

@@ -1,7 +1,7 @@
 // Public-facing articles. All numerical scenarios are illustrative unless marked as test results.
 export const articles = [
   {
-    slug: 'tickets', category: '受付のしくみ', motif: 'ticket',
+    slug: 'tickets', category: '受付のしくみ',
     title: '整理券1枚でたどる、発券から退場まで',
     intro: 'お化け屋敷の受付を例に、来場者のスマホと係員の画面で、同じ整理券がどう変化するかを追います。',
     image: 'ticket-screen', imageAlt: 'デモの来場者画面で、呼出し中の券に入場用QRのボタンが表示されている様子',
@@ -13,7 +13,8 @@ export const articles = [
     ]
   },
   {
-    slug: 'wait-times', category: '受付のしくみ', motif: 'time',
+    slug: 'wait-times', category: '受付のしくみ',
+    image: 'wait-screen', imageAlt: '待ち時間の計算に使う各組の入場予測を並べたタイムライン',
     title: '「あと何分？」が決まるまで',
     intro: '同じ5組待ちでも、1組ずつ案内する企画と、数組が同時に遊べる企画では待ち方が違います。表示の裏側を具体例で解説します。',
     sections: [
@@ -24,7 +25,7 @@ export const articles = [
     ]
   },
   {
-    slug: 'campus-map', category: '会場案内', motif: 'map',
+    slug: 'campus-map', category: '会場案内',
     title: '校内マップから、次の寄り道を見つける',
     intro: '焼き菓子の屋台までの道も、次のステージの開始時刻も。会場を歩く人のための4つのタブを紹介します。',
     image: 'map-screen', imageAlt: 'フロア切り替えとジャンル別のピンを表示したデモの校内マップ',
@@ -36,7 +37,7 @@ export const articles = [
     ]
   },
   {
-    slug: 'reception', category: '運営の手引き', motif: 'desk',
+    slug: 'reception', category: '運営の手引き',
     title: '受付係員のための、入場用と退場用の使い分け',
     intro: '混み合う時間こそ、今することだけを画面に。担当企画へのログインから通信が切れたときの確認までをまとめました。',
     image: 'desk-screen', imageAlt: 'デモの係員画面に入場待ち一覧と紙券発行欄が並んでいる様子',
@@ -48,7 +49,8 @@ export const articles = [
     ]
   },
   {
-    slug: 'setup', category: '運営の手引き', motif: 'plan',
+    slug: 'setup', category: '運営の手引き',
+    image: 'setup-screen', imageAlt: '運営管理画面で企画の受付設定を編集しているところ',
     title: '自分の学校の文化祭を準備する',
     intro: '他校でも、運営者として登録したメールアドレスから準備を始められます。申込後の流れと、PCの管理画面で決めることを解説します。',
     sections: [
@@ -59,7 +61,7 @@ export const articles = [
     ]
   },
   {
-    slug: 'rehearsal', category: '運営の手引き', motif: 'rehearse',
+    slug: 'rehearsal', category: '運営の手引き',
     title: 'リハーサルと会場掲示を、開催前に試す',
     intro: '当日と同じ順番で一度通しておくと、どこで誰が案内するかを決めやすくなります。',
     image: 'board-screen', imageAlt: '待ち時間を登録した10企画を並べたデモの掲示画面',
@@ -71,7 +73,8 @@ export const articles = [
     ]
   },
   {
-    slug: 'system', category: '技術ノート', motif: 'system',
+    slug: 'system', category: '技術ノート',
+    image: 'monitor-screen', imageAlt: '選択した文化祭の概要と企画ごとの待ち時間を表示する運営管理画面',
     title: '学校ごとのデータと、二重受付を防ぐ仕組み',
     intro: '同じ日に2校で文化祭を開き、どちらにも「A-0001」があったらどうなるのか。4画面をつなぐ仕組みから説明します。',
     sections: [
