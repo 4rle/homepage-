@@ -137,14 +137,6 @@ textarea {resize:vertical;}.form-note{font-size:13px;color:var(--muted);margin:1
 .card>a:hover,.card>a:focus-visible {border-color:var(--m3-primary);}
 
 .card .card-text {padding:20px 22px 24px;}
-.filters button {
-  color:var(--ink); border-color:var(--m3-outline); border-radius:8px; font-weight:600;
-}
-.filters button[aria-pressed=true] {color:var(--m3-on-tonal);background:var(--m3-tonal);border-color:transparent;}
-.filters button[aria-pressed=true]::before {
-  content:''; display:inline-block; width:9px; height:5px; margin-inline-end:9px;
-  border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-3px) rotate(-45deg);
-}
 .foot {background:var(--m3-container);border:0;}
 .contents,.next,.screen,form {background:var(--m3-low);border:0;border-radius:20px;}
 .contents {padding:20px;}
@@ -177,11 +169,11 @@ form :is(input,textarea):user-invalid {border-color:var(--m3-error);}
 .card .shot img[src$="/map-screen.webp"] { object-position:center 46%; }
 .article-head .shot { display:grid; place-items:center; padding:12px; height:auto; border-radius:20px; }
 .article-head .shot img { width:auto; height:auto; max-height:370px; object-fit:contain; border-radius:8px; }
-.filters { gap:4px; }
-.filters button { border:0; border-radius:9px; background:var(--m3-container); }
-.filters button:first-child {border-start-start-radius:24px;border-end-start-radius:24px;}
-.filters button:last-child {border-start-end-radius:24px;border-end-end-radius:24px;}
-.filters button[aria-pressed=true] { background:var(--m3-primary); color:var(--m3-on-primary); }
+.filters {gap:6px;}
+.filters button {border:0;border-radius:999px;min-height:46px;background:var(--m3-container);color:var(--ink);font-weight:600;}
+.filters button[aria-pressed=true],.mast nav a[aria-current=page] {background:var(--m3-primary);color:var(--m3-on-primary);border-radius:12px;}
+.mast nav a[aria-current=page]:not(.nav-apply) {color:var(--m3-on-primary);text-decoration:none;padding-inline:14px;}
+@media(hover:hover){.filters button[aria-pressed=false]:hover {background:var(--m3-tonal);}}
 @media (prefers-reduced-motion:no-preference) and (hover:hover) {
   .card>a { transition:transform .18s ease, border-color .18s ease; }
   .card>a:hover { transform:translateY(-2px); }
