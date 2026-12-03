@@ -1,7 +1,7 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { articles } from './articles.mjs';
 
-const name = '文化祭案内室';
+const name = '文化祭案内システム';
 const email = 'zbdit94s@gmail.com';
 const site = new URL('./dist/', import.meta.url);
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -16,8 +16,9 @@ function footer() {
   return '<footer class="foot"><div class="wrap foot-inner"><div>' + brand + '<p>文化祭案内・整理券受付システム</p></div><div class="foot-links"><a href="/blog/">ブログ ' + forward + '</a><a href="/apply/">利用申込フォーム ' + forward + '</a><a href="mailto:' + email + '">' + email + ' ' + arrow + '</a></div></div></footer>';
 }
 function layout(title, summary, body, section = '') {
-  const fullTitle = title ? title + '｜' + name : name + '｜文化祭案内・整理券受付アプリ';
-  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbfaf8"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#1c1a20"><meta name="description" content="' + escape(summary) + '"><meta property="og:type" content="' + (section === 'article' ? 'article' : 'website') + '"><meta property="og:title" content="' + escape(fullTitle) + '"><meta property="og:description" content="' + escape(summary) + '"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><title>' + escape(fullTitle) + '</title></head><body><a class="skip" href="#main">本文へ移動</a>' + nav(section === 'article' ? 'blog' : section) + body + footer() + '</body></html>';
+  const fullTitle = title ? title + '｜' + name : name;
+  const page = section === 'cover' ? body : '<a class="skip" href="#main">本文へ移動</a>' + nav(section === 'article' ? 'blog' : section) + body + footer();
+  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#fbfaf8"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#1c1a20"><meta name="description" content="' + escape(summary) + '"><meta property="og:type" content="' + (section === 'article' ? 'article' : 'website') + '"><meta property="og:title" content="' + escape(fullTitle) + '"><meta property="og:description" content="' + escape(summary) + '"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><title>' + escape(fullTitle) + '</title></head><body>' + page + '</body></html>';
 }
 function art(article, full = false) {
   const src = '/assets/' + article.image + '.webp';
@@ -36,7 +37,20 @@ function card(article, { heading = 'h2', featured = false } = {}) {
     </a></article>`;
 }
 const intro = '混雑状況、校内マップ、整理券をひとつに。来場者と受付係員のための文化祭Webアプリを紹介します。';
-const home = layout('', intro, '<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="product-label">文化祭案内・整理券受付アプリ</p><h1>校内マップと<br><span class="accent-text">デジタル整理券。</span></h1><p class="hero-intro">来場者はスマホで企画を探し、自分の順番を確認。受付係員は、整理券のQRを読み取って入退場を記録できます。</p><div class="actions"><a class="button primary" href="/blog/">しくみを読む ' + forward + '</a><a class="text-link" href="/apply/">利用を申し込む ' + arrow + '</a></div></div><figure class="hero-picture"><img src="/assets/visitor-screen.webp" width="390" height="844" fetchpriority="high" alt="来場者の混雑状況タブ。企画ごとの待ち時間を表示"><img src="/assets/ticket-screen.webp" width="390" height="844" alt="マイ整理券タブ。呼出中の券に入場用QRを表示するボタンが現れる"></figure></section><section class="reading"><div class="wrap"><div class="section-head"><div><h2>アプリの使い方を読む</h2></div><a class="text-link" href="/blog/">記事一覧 ' + forward + '</a></div><div class="cards">' + [articles[0], articles[2], articles[4]].map(a => card(a, {heading:'h3'})).join('') + '</div></div></section></main>');
+const home = layout('', intro, `<main class="cover" id="main">
+  <picture class="cover-photo">
+    <source media="(orientation:portrait)" srcset="/assets/festival-stage-mobile.webp">
+    <img src="/assets/festival-stage.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="cover-content">
+    <h1>${name}</h1>
+    <nav aria-label="メインメニュー">
+      <a href="/blog/">ブログ</a>
+      <a href="mailto:${email}">問い合わせ</a>
+      <a href="/apply/">利用申し込み</a>
+    </nav>
+  </div>
+</main>`, 'cover');
 const categories = [...new Set(articles.map(article => article.category))];
 const blog = layout('ブログ', '整理券のしくみ、会場案内、学校での準備や技術をまとめた記事一覧。', '<main id="main" class="wrap blog-main"><div class="index-intro"><h1>運営ブログ</h1><p class="lede">整理券の使い方から、学校での導入まで。<br>文化祭を運営する人のための手引きです。</p></div><div class="filters" role="group" aria-label="記事の分類" hidden>' + ['すべて', ...categories].map((category, i) => '<button type="button" aria-pressed="' + (i === 0) + '" data-filter="' + escape(category) + '">' + category + '</button>').join('') + '</div><p class="sr" id="filter-count" role="status"></p><div class="cards all-cards">' + articles.map((a, i) => card(a, {featured:i === 0})).join('') + '</div></main><script src="/assets/blog.js" defer></script>', 'blog');
 function story(a, i) {
