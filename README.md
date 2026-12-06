@@ -1,6 +1,6 @@
-# 文化祭案内室
+# 文化祭案内システム
 
-学校・文化祭実行委員向けのアプリ紹介サイトです。ホームから、7本の解説記事、利用申込フォーム、メールでのお問い合わせに進めます。公開連絡先は zbdit94s@gmail.com です。
+学校・文化祭実行委員向けのアプリ紹介サイトです。ホームから、8本の解説記事、利用申込フォーム、メールでのお問い合わせに進めます。公開連絡先は zbdit94s@gmail.com です。
 
 ## 手元で表示する
 
@@ -43,8 +43,21 @@ ORDER BY created_at DESC;
 | --- | --- |
 | `build.mjs` | ホーム、ブログ、記事、申込フォーム、共通ナビゲーション |
 | `articles.mjs` | 各記事の本文・見出し・分類・画面例 |
-| `assets/` | CSS、ブラウザー用JavaScript、文化祭のイラスト、練習用データでの画面例 |
+| `assets/` | CSS、ブラウザー用JavaScript、練習用データを表示した実アプリのスクリーンショット（WebP） |
 | `functions/api/apply.js`, `schema.sql` | 申込入力の検証とD1保存 |
 | `scripts/preview.mjs`, `test/` | ローカルプレビューと申込処理のテスト |
 
 編集後は再ビルドします。`dist/` は生成物です。ブログの画像には練習画面を使用しています。利用申込データは文化祭アプリのFirebaseと独立しています。
+
+ホームの仮背景は Marcel Strauß 撮影のステージ写真です。[写真の配布ページ](https://unsplash.com/photos/ubwn8GI9-2o) · [Unsplash License](https://unsplash.com/license)。PC用と縦画面用は assets/festival-stage.webp と assets/festival-stage-mobile.webp に収録しています。
+
+
+## アプリ内ブログとの同期
+
+本文は `articles.mjs`、実画面は `assets` で管理します。記事の更新日も確認します。紹介サイトのルートで次を実行すると、紹介サイトを再構築し、同じ本文と画像を指定したアプリの public/blog に書き出します。アプリ版では利用申込リンクを省き、来場者画面への戻り方を表示します。
+
+```powershell
+node scripts/sync-app-blog.mjs "$HOME/programing/festival-service"
+```
+
+両サイトの配信は別途行います。
