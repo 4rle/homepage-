@@ -72,3 +72,5 @@ await Promise.all([
   ...articles.map((a, i) => output('blog/' + a.slug + '/index.html', story(a,i)))
 ]);
 console.log('Built homepage, application form, blog index and ' + articles.length + ' articles in dist/.');
+
+await import('./blog-markdown.mjs');
